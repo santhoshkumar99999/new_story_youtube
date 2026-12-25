@@ -1,0 +1,144 @@
+name: Render Shani & Yama 2D Video (Parallel Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Render quality preset"
+        required: true
+        default: "draft_540p"
+        type: choice
+        options:
+          - draft_540p
+          - final_1080p
+
+env:
+  PROJECT_DIR: remotion-project
+  AUDIO_PATH: public/audio/master_mix.mp3
+  # Exact 23 scene count synced with src/storyboard.json (Scene01..Scene23, max 12.6s each)
+
+jobs:
+  discover-scenes:
+    name: Discover Scene Compositions (23 Scenes)
+    runs-on: ubuntu-latest
+    outputs:
+      scenes: ${{ steps.list.outputs.scenes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          python3 -c '
+          import json
+          sb = json.load(open("${{ env.PROJECT_DIR }}/src/storyboard.json", encoding="utf-8"))
+          ids = [s["compId"] for s in sb["scenes"]]
+          assert len(ids) == 23, f"Expected 23 scenes, got {len(ids)}"
+          print("scenes=" + json.dumps(ids))
+          ' >> "$GITHUB_OUTPUT"
+
+  render-scenes:
+    name: Render ${{ matrix.scene }} (${{ inputs.quality }})
+    needs: discover-scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: ${{ fromJSON(needs.discover-scenes.outputs.scenes) }}
+    defaults:
+      run:
+        working-directory: ${{ env.PROJECT_DIR }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Telugu / Indic Noto fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core fonts-lohit-telu fontconfig
+          sudo fc-cache -fv
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: ${{ env.PROJECT_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render ${{ matrix.scene }}
+        run: |
+          SCALE_FLAG=""
+          if [ "${{ inputs.quality }}" = "draft_540p" ]; then
+            SCALE_FLAG="--scale=0.5"
+          fi
+          mkdir -p out/clips
+          npx remotion render src/index.ts "${{ matrix.scene }}" "out/clips/${{ matrix.scene }}.mp4" \
+            --image-format=jpeg \
+            --jpeg-quality=90 \
+            --codec=h264 \
+            --crf=20 \
+            --pixel-format=yuv420p \
+            --concurrency=2 \
+            $SCALE_FLAG
+
+      - name: Upload clip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-clip-${{ matrix.scene }}
+          path: ${{ env.PROJECT_DIR }}/out/clips/${{ matrix.scene }}.mp4
+          retention-days: 1
+          if-no-files-found: error
+
+  stitch-final:
+    name: Stitch Final Video (${{ inputs.quality }})
+    needs: [discover-scenes, render-scenes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository (for master audio)
+        uses: actions/checkout@v4
+
+      - name: Download all 23 scene clips
+        uses: actions/download-artifact@v4
+        with:
+          pattern: scene-clip-*
+          path: clips_dl
+          merge-multiple: true
+
+      - name: Ensure FFmpeg installed
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Concatenate clips in storyboard order and mux audio
+        run: |
+          mkdir -p final_out
+          python3 -c '
+          import json, os
+          sb = json.load(open("${{ env.PROJECT_DIR }}/src/storyboard.json", encoding="utf-8"))
+          with open("concat.txt", "w", encoding="utf-8") as f:
+              for s in sb["scenes"]:
+                  cid = s["compId"]
+                  p = os.path.abspath(f"clips_dl/{cid}.mp4")
+                  f.write("file " + chr(39) + p + chr(39) + "\n")
+          '
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c:v copy final_out/video_silent.mp4
+          ffmpeg -y -i final_out/video_silent.mp4 \
+            -i "${{ env.PROJECT_DIR }}/${{ env.AUDIO_PATH }}" \
+            -c:v copy -c:a aac -b:a 192k -ar 44100 \
+            -shortest -movflags +faststart \
+            "final_out/video_${{ inputs.quality }}.mp4"
+          ls -lh "final_out/video_${{ inputs.quality }}.mp4"
+
+      - name: Upload final MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ inputs.quality }}
+          path: final_out/video_${{ inputs.quality }}.mp4
+          retention-days: 7
+          if-no-files-found: error

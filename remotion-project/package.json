@@ -1,0 +1,21 @@
+{
+  "name": "shani-yama-faithvsfact-2d",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "audit": "node scripts/audit-no-filters.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.289",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.289"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2"
+  }
+}

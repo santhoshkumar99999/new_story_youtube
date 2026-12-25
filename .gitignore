@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+remotion-project/node_modules/
+
+# Rendered outputs (keep previews/ optional or ignore out/)
+out/
+remotion-project/out/
+final_out/
+clips_dl/
+
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Note: Keep remotion-project/package-lock.json and remotion-project/public/audio/master_mix.mp3 tracked!
