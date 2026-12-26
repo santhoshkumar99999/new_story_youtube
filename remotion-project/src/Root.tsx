@@ -1,86 +1,72 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Composition, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import storyboard from './storyboard.json';
-import { FPS, SharedSvgDefs, VIDEO_H, VIDEO_W } from './components/theme';
+import { FPS, VIDEO_H, VIDEO_W } from './components/theme';
 import {
-  Scene01CourtyardIntro,
-  Scene02TwoLampsAction,
-  Scene03BrothersSplit,
-  Scene23TwoLampsFinale,
-} from './scenes/CourtyardScenes';
-import {
-  Scene04ShaniLoweredGaze,
-  Scene05YamaStoodScrolls,
-  Scene06SuryaSamjnaChildren,
-  Scene07ChhayaAndMare,
-  Scene08ChhayaChildren,
-  Scene09FootNeverFell,
-  Scene10CrowningYama,
-} from './scenes/MythOriginsScenes';
-import {
-  Scene11VedasContinuous,
-  Scene12ShaniYogiCurse,
-  Scene13ShivaVaitarani,
-  Scene14KailasaArrival,
-  Scene15KailasaGaze,
-  Scene16BhadraRakhi,
-} from './scenes/LegendScenes';
-import {
-  Scene17SavitriApproach,
-  Scene18SavitriRevives,
-  Scene19Nachiketa3Nights,
-  Scene20AtmanAndGita,
-  Scene21RavanaCrowShani,
-  Scene22KarmaVsTime,
-  Scene24ClosingCard,
-} from './scenes/UpanishadAndFinaleScenes';
+  CameraMove,
+  IllustratedClosingCard,
+  IllustratedScene,
+  PendingPlaceholderScene,
+} from './components/IllustratedScene';
 
 interface SceneMeta {
   id: number;
   compId: string;
   fromFrame: number;
   durationInFrames: number;
+  title: string;
+  label: string;
 }
 
-const renderSceneBody = (id: number, frame: number, dur: number): React.ReactNode => {
-  switch (id) {
-    case 1: return <Scene01CourtyardIntro frame={frame} dur={dur} />;
-    case 2: return <Scene02TwoLampsAction frame={frame} dur={dur} />;
-    case 3: return <Scene03BrothersSplit frame={frame} dur={dur} />;
-    case 4: return <Scene04ShaniLoweredGaze frame={frame} dur={dur} />;
-    case 5: return <Scene05YamaStoodScrolls frame={frame} dur={dur} />;
-    case 6: return <Scene06SuryaSamjnaChildren frame={frame} dur={dur} />;
-    case 7: return <Scene07ChhayaAndMare frame={frame} dur={dur} />;
-    case 8: return <Scene08ChhayaChildren frame={frame} dur={dur} />;
-    case 9: return <Scene09FootNeverFell frame={frame} dur={dur} />;
-    case 10: return <Scene10CrowningYama frame={frame} dur={dur} />;
-    case 11: return <Scene11VedasContinuous frame={frame} dur={dur} />;
-    case 12: return <Scene12ShaniYogiCurse frame={frame} dur={dur} />;
-    case 13: return <Scene13ShivaVaitarani frame={frame} dur={dur} />;
-    case 14: return <Scene14KailasaArrival frame={frame} dur={dur} />;
-    case 15: return <Scene15KailasaGaze frame={frame} dur={dur} />;
-    case 16: return <Scene16BhadraRakhi frame={frame} dur={dur} />;
-    case 17: return <Scene17SavitriApproach frame={frame} dur={dur} />;
-    case 18: return <Scene18SavitriRevives frame={frame} dur={dur} />;
-    case 19: return <Scene19Nachiketa3Nights frame={frame} dur={dur} />;
-    case 20: return <Scene20AtmanAndGita frame={frame} dur={dur} />;
-    case 21: return <Scene21RavanaCrowShani frame={frame} dur={dur} />;
-    case 22: return <Scene22KarmaVsTime frame={frame} dur={dur} />;
-    case 23: return <Scene23TwoLampsFinale frame={frame} dur={dur} />;
-    case 24: return <Scene24ClosingCard frame={frame} dur={dur} />;
-    default: return <Scene01CourtyardIntro frame={frame} dur={dur} />;
-  }
+/** Map of completed Amar Chitra Katha 2D plates -> Ken Burns direction & lighting anchor. */
+const READY_SCENES: Record<number, { file: string; camera: CameraMove; glowX: number; glowY: number; glowColor: string; heading?: string }> = {
+  1:  { file: 'scene_01.jpg', camera: 'zoom_in',   glowX: 670,  glowY: 730, glowColor: 'gold', heading: 'ఇంటి బయట దీపం వెలిగిస్తారు' },
+  2:  { file: 'scene_02.jpg', camera: 'pan_right', glowX: 1580, glowY: 720, glowColor: 'gold', heading: 'ధనత్రయోదశి యమ దీపం · శనివారం రావిచెట్టు దీపం' },
+  3:  { file: 'scene_03.jpg', camera: 'zoom_out',  glowX: 960,  glowY: 250, glowColor: 'gold', heading: 'యమరాజు & శనిదేవుడు' },
+  4:  { file: 'scene_04.jpg', camera: 'pan_left',  glowX: 1410, glowY: 420, glowColor: 'blue', heading: 'శనిదేవుడు ఎప్పుడూ పైకి చూడరు' },
+  13: { file: 'scene_13.jpg', camera: 'zoom_in',   glowX: 1700, glowY: 440, glowColor: 'gold', heading: 'వైతరణీ నది — సతి పార్వతిగా పునర్జన్మ' },
+  16: { file: 'scene_16.jpg', camera: 'zoom_in',   glowX: 960,  glowY: 575, glowColor: 'gold', heading: 'భద్ర సమయంలో రాఖీ కట్టరు' },
+  17: { file: 'scene_17.jpg', camera: 'pan_right', glowX: 960,  glowY: 430, glowColor: 'gold', heading: 'మహాభారతం — సత్యవాన్ & సావిత్రి' },
+  20: { file: 'scene_20.jpg', camera: 'pan_left',  glowX: 1080, glowY: 360, glowColor: 'gold', heading: 'భగవద్గీత — కృష్ణార్జున సంవాదం' },
+  21: { file: 'scene_21.jpg', camera: 'zoom_out',  glowX: 720,  glowY: 420, glowColor: 'gold', heading: 'దశకంఠ రావణుడు · కాకి రూపం & శ్రాద్ధ వరం' },
+  23: { file: 'scene_23.jpg', camera: 'zoom_in',   glowX: 960,  glowY: 500, glowColor: 'gold', heading: 'విభిన్న కథలు — ఒకే మూల సత్యం' },
 };
 
-const SceneWrapper: React.FC<{ sceneId: number; dur: number }> = ({ sceneId, dur }) => {
+const SceneWrapper: React.FC<{ meta: SceneMeta }> = ({ meta }) => {
   const frame = useCurrentFrame();
+  if (meta.id === 24) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#090c14' }}>
+        <IllustratedClosingCard frame={frame} dur={meta.durationInFrames} />
+      </AbsoluteFill>
+    );
+  }
+  const ready = READY_SCENES[meta.id];
+  if (ready) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#0c0f17' }}>
+        <IllustratedScene
+          imageFile={ready.file}
+          frame={frame}
+          dur={meta.durationInFrames}
+          camera={ready.camera}
+          heading={ready.heading}
+          glowX={ready.glowX}
+          glowY={ready.glowY}
+          glowColor={ready.glowColor}
+        />
+      </AbsoluteFill>
+    );
+  }
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0c0f17' }}>
-      <svg viewBox={`0 0 ${VIDEO_W} ${VIDEO_H}`} width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <SharedSvgDefs />
-        {renderSceneBody(sceneId, frame, dur)}
-        <rect x={0} y={0} width={VIDEO_W} height={VIDEO_H} fill="url(#vignetteGrad)" pointerEvents="none" />
-      </svg>
+    <AbsoluteFill style={{ backgroundColor: '#0e1118' }}>
+      <PendingPlaceholderScene
+        sceneId={meta.id}
+        title={meta.title}
+        label={meta.label}
+        frame={frame}
+        dur={meta.durationInFrames}
+      />
     </AbsoluteFill>
   );
 };
@@ -92,7 +78,21 @@ const FullPreview: React.FC = () => {
       <Audio src={staticFile('audio/master_mix.mp3')} />
       {scenes.map((s) => (
         <Sequence key={s.compId} from={s.fromFrame} durationInFrames={s.durationInFrames}>
-          <SceneWrapper sceneId={s.id} dur={s.durationInFrames} />
+          <SceneWrapper meta={s} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+const Preview01to04: React.FC = () => {
+  const scenes = (storyboard.scenes as SceneMeta[]).slice(0, 4);
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0c0f17' }}>
+      <Audio src={staticFile('audio/master_mix.mp3')} />
+      {scenes.map((s) => (
+        <Sequence key={s.compId} from={s.fromFrame} durationInFrames={s.durationInFrames}>
+          <SceneWrapper meta={s} />
         </Sequence>
       ))}
     </AbsoluteFill>
@@ -101,6 +101,8 @@ const FullPreview: React.FC = () => {
 
 export const RemotionRoot: React.FC = () => {
   const scenes = storyboard.scenes as SceneMeta[];
+  const preview01to04Frames = scenes.slice(0, 4).reduce((sum, s) => sum + s.durationInFrames, 0);
+
   return (
     <>
       <Composition
@@ -111,11 +113,19 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_W}
         height={VIDEO_H}
       />
+      <Composition
+        id="Preview01to04"
+        component={Preview01to04}
+        durationInFrames={preview01to04Frames}
+        fps={FPS}
+        width={VIDEO_W}
+        height={VIDEO_H}
+      />
       {scenes.map((s) => (
         <Composition
           key={s.compId}
           id={s.compId}
-          component={() => <SceneWrapper sceneId={s.id} dur={s.durationInFrames} />}
+          component={() => <SceneWrapper meta={s} />}
           durationInFrames={s.durationInFrames}
           fps={FPS}
           width={VIDEO_W}

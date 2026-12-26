@@ -1,0 +1,107 @@
+{
+  "styleAnchor": "High-craft cinematic 2D Indian mythological storybook illustration in the refined spirit of classic Amar Chitra Katha blended with warm backlit shadow-theatre atmosphere. Crisp graceful hand-inked contours, rich smooth painterly digital shading, lifelike noble Indian deity proportions, expressive dignified faces, connected necks/shoulders/elbows/hands gripping props accurately, richly folded silk drapery, ornate handcrafted gold jewelry, grounded feet, smooth atmospheric gradients. NO primitive SVG polygons, NO flat geometric mannequins, NO 3D CGI plastic look, NO vertical banding, NO stray floating dots or ovals, NO dashed lines, NO text, NO letters, NO subtitles, NO watermarks.",
+  "referencePlates": {
+    "courtyard": "c:\\Users\\Santhosh\\Downloads\\video_youtus _gen\\assets\\illustrations\\scene_01.png",
+    "characters_yama_shani_surya": "c:\\Users\\Santhosh\\Downloads\\video_youtus _gen\\assets\\illustrations\\scene_03.png",
+    "shiva_sati_shani": "c:\\Users\\Santhosh\\Downloads\\video_youtus _gen\\assets\\illustrations\\scene_13.png"
+  },
+  "characterLocks": {
+    "Yamaraja": "Exact match to scene_03.png left deity: dark-emerald/deep-obsidian complexion, noble stern face with balanced regal mustache and vertical white-red tilak, tall ornate golden Mukuta crown, crimson-and-gold silk dhoti, flowing angavastram, royal gold necklaces/armlets, real hands gripping ornate golden Dharma-Danda mace and coiled glowing golden Pasha noose.",
+    "ShaniDev": "Exact match to scene_03.png right deity: clean-shaven dignified deep midnight-blue/indigo face (NO mustache), crisp horizontal white Tripundra (three ash lines) on forehead, dark-blue-and-gold ornate Mukuta crown, layered midnight-blue and black silk dhoti with gold trim, ornate sapphire-tipped iron staff, accompanied by sleek detailed black crow.",
+    "SuryaDev": "Exact match to scene_03.png upper-center deity: radiant golden-saffron solar complexion, serene powerful face, tall golden Mukuta crown, smooth blazing concentric golden solar halo rays, holding twin golden lotuses."
+  },
+  "completedScenes": [1, 2, 3, 4, 13, 16, 17, 20, 21, 23, 24],
+  "pendingScenes": [
+    {
+      "id": 5,
+      "compId": "Scene05",
+      "outputPath": "assets/illustrations/scene_05.png",
+      "references": ["scene_03.png"],
+      "prompt": "Warm dark carved ancient Indian library chamber / palace hall lit by a single large flickering brass oil lamp on a wooden table at far right. Left-center: Lord Yamaraja (exact match to scene_03.png: dark-emerald skin, stern noble face, balanced mustache, tilak, tall golden Mukuta crown, crimson-gold silk dhoti, golden Dharma-Danda mace and coiled golden Pasha) standing dramatically upright after rising beside an ornate carved golden throne, looking solemnly across the chamber. Right side hovering gently above dark teak bookshelves stacked with tied palm-leaf manuscripts: three warm aged blank/textured palm-leaf scroll bundles glowing in golden lamplight (NO readable text or garbled letters). Smooth amber-to-indigo shadow gradients. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 6,
+      "compId": "Scene06",
+      "outputPath": "assets/illustrations/scene_06.png",
+      "references": ["scene_03.png"],
+      "prompt": "Grand golden celestial palace terrace above luminous amber-rose dawn clouds. Left: Lord Surya Dev (exact match to scene_03.png: dazzling golden crown, serene powerful face, smooth concentric warm solar halo rays, gold-saffron royal attire holding two golden lotuses). Right: Goddess Samjna (luminous ivory-gold skin, ornate gold jewelry, warm cream-gold silk saree, dark braided hair) gracefully raising one hand near her brow and gently closing her eyes, unable to bear Surya's intense brilliance. Lower center foreground grounded cleanly on the marble terrace: three radiant young royal children — prince Manu (warm gold dhoti), prince Yama (dark-emerald skin, crimson-gold dhoti), and princess Yami (cerulean-blue-and-gold silk saree). Natural connected anatomy, expressive faces, real hands. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 7,
+      "compId": "Scene07",
+      "outputPath": "assets/illustrations/scene_07.png",
+      "references": ["scene_03.png"],
+      "prompt": "Poetic dusk palace courtyard transitioning smoothly from warm ivory-gold candlelight (left) to misty violet-indigo twilight hills (right). Left: Goddess Samjna (luminous ivory-gold skin, cream-gold silk saree, ornate jewelry, dark hair) gently stepping free of her own living shadow, which rises gracefully into Chhaya (center) — identical facial silhouette and saree pleats distinguished by cool dusky slate-violet/indigo shadow lighting and translucent midnight-blue aura, calm solemn expression. Right midground leaping gracefully across misty twilight hills toward a distant glowing mountain meditation peak: a majestic glowing ivory-white celestial mare (Samjna in horse form) with flowing mane and realistic equine anatomy. Grounded feet, smooth gradients. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 8,
+      "compId": "Scene08",
+      "outputPath": "assets/illustrations/scene_08.png",
+      "references": ["scene_03.png"],
+      "prompt": "Golden palace hall floor at warm dawn twilight. Left: Lord Surya Dev (exact match to scene_03.png: radiant golden halo, gold-saffron attire) standing firmly on marble tiles, looking down startled as glowing ember-orange sparks and subtle scorched heat flicker near his bare feet. Center: newborn/young boy Shani Dev (exact match to scene_03.png indigo-blue skin, clean-shaven, horizontal white Tripundra, dark-blue-gold dhoti) gazing straight down toward Surya's feet with intense innocent eyes. Right: dusky violet-lit mother Chhaya gently guiding her three other children — young Savarni (slate-gold dhoti), young Tapti (soft mauve-gold saree), and dark-indigo Vishti — grounded solidly on the marble floor. Unified anatomy and lighting. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 9,
+      "compId": "Scene09",
+      "outputPath": "assets/illustrations/scene_09.png",
+      "references": ["scene_03.png"],
+      "prompt": "High-drama freeze-frame moment in a dimly lit burnt-amber and crimson palace courtyard. Left-center: young boy Prince Yama (dark-emerald skin, noble angry youthful face, vertical tilak, crimson-and-gold child dhoti, gold anklets and necklaces — clearly a young version of Yamaraja from scene_03.png) captured mid-motion stepping fiercely forward with his right leg bent naturally and foot lifted a few inches off the stone floor toward Chhaya — suspended dramatically in mid-air with natural connected hip, knee, ankle, and toes (NO rubber-hose leg, NO broken joints, NO floating ring around head). Right: shadow-mother Chhaya (dusky slate-violet lighting, identical silhouette to Samjna, dark indigo silk saree, dignified outraged expression) raising one expressive hand with pointing fingers casting a solemn curse. Subtle warm-gold vs cool-indigo tension lighting, zero stray dots or rings. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 10,
+      "compId": "Scene10",
+      "outputPath": "assets/illustrations/scene_10.png",
+      "references": ["scene_03.png"],
+      "prompt": "Grand golden dawn palace court above radiant warm clouds. Left: Lord Surya Dev (exact match to scene_03.png) gently lowering an ornate blazing golden Mukuta crown onto the head of kneeling/bowed Lord Yamaraja (center-right, exact match to scene_03.png dark-emerald skin, balanced mustache, crimson-gold silk dhoti), presenting him with the ornate golden Dharma-Danda mace and coiled golden Pasha as Dharmaraja, King of Yamaloka. Smooth concentric warm solar rays radiating behind them, rich gold drapery and marble floor reflections. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 11,
+      "compId": "Scene11",
+      "outputPath": "assets/illustrations/scene_11.png",
+      "references": ["scene_03.png"],
+      "prompt": "Atmospheric ancient twilight realm at the grand carved stone gates of Yamaloka lit by warm brass torches and deep crimson-amber dusk clouds. Left: Lord Yamaraja (exact match to scene_03.png with golden crown, mace, and coiled Pasha) striding calmly first along a wide stone pathway. Center foreground grounded solidly near the carved gate pillars: two noble realistic ancient Indian guard dogs (Sarameya, mythic four-eyed dark hounds with alert eyes glowing softly amber) sitting attentively flanking the threshold. Right side under a pillared pavilion: serene sage-scribe Chitragupta in golden-cream dhoti seated cross-legged at a low teak desk writing calmly with a brass stylus onto a glowing palm-leaf ledger (no readable text). Unified Amar Chitra Katha linework and lighting. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 12,
+      "compId": "Scene12",
+      "outputPath": "assets/illustrations/scene_12.png",
+      "references": ["scene_03.png"],
+      "prompt": "Serene midnight-blue starlit hermitage clearing under ancient trees. Right: Lord Shani Dev (exact match to scene_03.png: clean-shaven indigo-blue face, horizontal white Tripundra, dark-blue-gold Mukuta crown, midnight-blue silk dhoti) seated calmly in proper Padmasana (lotus pose) with eyes peacefully closed in deep meditation, hands resting in Dhyana mudra; high above him in soft golden translucent mist shines a faint celestial vision of Lord Krishna's ornate golden bamboo flute and peacock feather. Left: Shani's dignified royal wife Dhamini (realistic 2D proportions, expressive hurt-and-angry face, dark braided hair with jewelry, deep burgundy-and-gold silk saree with full folds) raising her right hand pointing toward Shani casting a fierce curse, with a soft smooth translucent crimson-amber light ribbon flowing toward Shani (NO dots, NO dashed lines). 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 14,
+      "compId": "Scene14",
+      "outputPath": "assets/illustrations/scene_14.png",
+      "references": ["scene_03.png", "scene_13.png"],
+      "prompt": "Snowy moonlit Himalayan Mount Kailasa stone courtyard terrace framed by serene blue-indigo peaks and soft swirling mist. Left: Goddess Parvati (graceful dignified face, warm golden-ivory skin, ornate golden crown, flowing dark hair, rich crimson-and-gold silk saree, traditional jewelry) seated gently cradling sweet smiling Infant Ganesha wrapped in golden saffron silk (detailed baby face, tiny hands, small golden crown halo). Right: Lord Shani Dev (exact match to scene_03.png: clean-shaven indigo-blue face, horizontal white Tripundra, dark-blue-gold Mukuta, midnight-blue silk dhoti, holding sapphire-tipped staff) standing respectfully grounded on the snowy stone terrace with his head humbly bowed downward and hands folded in respectful explanation, strictly avoiding looking at the infant. Unified painterly shading, zero text, zero watermarks."
+    },
+    {
+      "id": 15,
+      "compId": "Scene15",
+      "outputPath": "assets/illustrations/scene_15.png",
+      "references": ["scene_03.png", "scene_13.png"],
+      "prompt": "Dramatic climax at snowy moonlit Himalayan Mount Kailasa terrace (matching scene_14 architecture and costumes). Left: Goddess Parvati (crimson-and-gold silk saree, ornate crown, jewelry, startled loving expression) cradling Infant Ganesha gently as a soft luminous radiant golden aura orb lifts gently upward from the infant toward the starry indigo heavens. Right: Lord Shani Dev (exact match to scene_03.png: clean-shaven indigo-blue face, horizontal white Tripundra, dark-blue-gold Mukuta, midnight-blue silk dhoti, sapphire-tipped staff) lifting his intense glowing eyes slowly upward toward the infant in reluctant obedience as Parvati requested. Connected by one delicate smooth continuous translucent beam of golden-white light (NO dots, NO dashes, NO gore or blood — serene mythic golden light transition only). 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 18,
+      "compId": "Scene18",
+      "outputPath": "assets/illustrations/scene_18.png",
+      "references": ["scene_03.png", "scene_17.png"],
+      "prompt": "Same ancient Indian banyan forest clearing as scene_17, now bathed in warm triumphant golden dawn sunrise light streaming through the trees. Left: Lord Yamaraja (exact match to scene_03.png: dark-emerald skin, stern benevolent royal expression, golden Mukuta, crimson-gold dhoti, mace and coiled Pasha) raising his right hand gracefully in a blessing mudra. Center: devoted Savitri (crimson-and-gold silk saree, joyful relieved face, joined palms in gratitude). Right grounded firmly on mossy earth beside the banyan roots and axe: Prince Satyavan smoothly awakening and sitting upright alive wrapped in warm golden sunlight rays, eyes opening peacefully looking toward Savitri. Unified Amar Chitra Katha illustration style, zero text, zero watermarks."
+    },
+    {
+      "id": 19,
+      "compId": "Scene19",
+      "outputPath": "assets/illustrations/scene_19.png",
+      "references": ["scene_03.png"],
+      "prompt": "Towering carved ancient dark-stone palace gateway of Yamaloka at serene starry twilight, flanked by two tall glowing brass oil lamps grounded on stone steps. Overhead in the clear indigo night sky glow three subtle slender silver crescent moons evenly spaced symbolizing three nights of patient fasting. Right foreground seated peacefully in Padmasana on the stone steps: young wise boy Nachiketa (innocent serene face, saffron dhoti, sacred thread, folded hands, calm radiant presence). Left arriving solemnly with compassionate respectful expression: Lord Yamaraja (exact match to scene_03.png: dark-emerald skin, tall golden Mukuta, crimson-gold silk dhoti, mace and coiled Pasha), holding three softly glowing golden blessing orbs floating gently above his outstretched palm. 16:9 widescreen, zero text, zero watermarks."
+    },
+    {
+      "id": 22,
+      "compId": "Scene22",
+      "outputPath": "assets/illustrations/scene_22.png",
+      "references": ["scene_03.png"],
+      "prompt": "Majestic balanced twilight composition symbolizing karma during life and time at life's end, framed by warm burnt-amber dawn horizon (right) and deep cobalt-indigo starry sky (left). Left: Lord Shani Dev (exact match to scene_03.png: clean-shaven indigo-blue skin, horizontal white Tripundra, dark-blue-gold Mukuta, midnight-blue silk dhoti, sapphire staff, black crow perched beside him) beside a finely crafted ornate antique brass **Karma Balance Scale** gently balanced in golden light. Right: Lord Yamaraja (exact match to scene_03.png: dark-emerald skin, noble stern face, balanced mustache, tall golden Mukuta, crimson-gold silk dhoti, mace and coiled Pasha) beside an ornate carved golden **Time Hourglass** with warm luminous sand draining gracefully down. Smooth radial atmospheric lighting, grounded carved stone floor, zero text, zero watermarks."
+    }
+  ]
+}
