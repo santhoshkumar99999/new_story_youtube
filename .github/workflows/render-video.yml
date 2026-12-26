@@ -15,11 +15,11 @@ on:
 env:
   PROJECT_DIR: remotion-project
   AUDIO_PATH: public/audio/master_mix.mp3
-  # Exact 23 scene count synced with src/storyboard.json (Scene01..Scene23, max 12.6s each)
+  # Exact 24 scene count synced with src/storyboard.json (Scene01..Scene24, max 12.78s each)
 
 jobs:
   discover-scenes:
-    name: Discover Scene Compositions (23 Scenes)
+    name: Discover Scene Compositions (24 Scenes)
     runs-on: ubuntu-latest
     outputs:
       scenes: ${{ steps.list.outputs.scenes }}
@@ -31,7 +31,7 @@ jobs:
           import json
           sb = json.load(open("${{ env.PROJECT_DIR }}/src/storyboard.json", encoding="utf-8"))
           ids = [s["compId"] for s in sb["scenes"]]
-          assert len(ids) == 23, f"Expected 23 scenes, got {len(ids)}"
+          assert len(ids) == 24, f"Expected 24 scenes, got {len(ids)}"
           print("scenes=" + json.dumps(ids))
           ' >> "$GITHUB_OUTPUT"
 
@@ -78,6 +78,7 @@ jobs:
           fi
           mkdir -p out/clips
           npx remotion render src/index.ts "${{ matrix.scene }}" "out/clips/${{ matrix.scene }}.mp4" \
+            --muted \
             --image-format=jpeg \
             --jpeg-quality=90 \
             --codec=h264 \
@@ -103,7 +104,7 @@ jobs:
       - name: Checkout repository (for master audio)
         uses: actions/checkout@v4
 
-      - name: Download all 23 scene clips
+      - name: Download all 24 scene clips
         uses: actions/download-artifact@v4
         with:
           pattern: scene-clip-*
@@ -127,12 +128,22 @@ jobs:
                   p = os.path.abspath(f"clips_dl/{cid}.mp4")
                   f.write("file " + chr(39) + p + chr(39) + "\n")
           '
-          ffmpeg -y -f concat -safe 0 -i concat.txt -c:v copy final_out/video_silent.mp4
+          ffmpeg -y -f concat -safe 0 -i concat.txt -an -c:v copy final_out/video_silent.mp4
           ffmpeg -y -i final_out/video_silent.mp4 \
             -i "${{ env.PROJECT_DIR }}/${{ env.AUDIO_PATH }}" \
-            -c:v copy -c:a aac -b:a 192k -ar 44100 \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a aac -b:a 192k -ar 44100 -ac 2 \
             -shortest -movflags +faststart \
             "final_out/video_${{ inputs.quality }}.mp4"
+          echo "--- VERIFYING FINAL MP4 STREAMS & LOUDNESS ---"
+          ffprobe -v error -show_entries stream=index,codec_type,codec_name,duration,sample_rate,channels -of default=noprint_wrappers=1 "final_out/video_${{ inputs.quality }}.mp4"
+          MEAN_DB=$(ffmpeg -i "final_out/video_${{ inputs.quality }}.mp4" -af volumedetect -f null - 2>&1 | grep -oE 'mean_volume: -?[0-9.]+' | head -n1 | awk '{print $2}')
+          echo "Detected mean_volume: ${MEAN_DB} dB"
+          python3 -c "
+          db = float('${MEAN_DB}')
+          assert db > -30.0, f'Audio too quiet or silent! mean_volume={db} dB'
+          print(f'AUDIO CHECK PASSED: {db} dB')
+          "
           ls -lh "final_out/video_${{ inputs.quality }}.mp4"
 
       - name: Upload final MP4 artifact

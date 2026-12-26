@@ -11,6 +11,8 @@ const forbidden = [
   { re: /backdrop-filter/i, label: 'backdrop-filter' },
   { re: /\bfilter\s*:\s*['"`][^'"`]*blur\s*\(/i, label: 'CSS filter: blur(' },
   { re: /\bMath\.random\s*\(/i, label: 'Math.random()' },
+  { re: /\bstrokeDasharray\b/i, label: 'strokeDasharray (no dotted/dashed lines)' },
+  { re: /\bDottedEnergyArc\b/i, label: 'DottedEnergyArc (removed)' },
 ];
 
 const dustCountRe = /<DustParticles[^>]*count=\{(\d+)\}/g;

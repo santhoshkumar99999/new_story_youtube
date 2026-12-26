@@ -41,13 +41,13 @@ export const SuryaDevRig: React.FC<{
 
       {/* Concentric thin sacred-geometry solar rings */}
       <g transform={`translate(0, -165) rotate(${rotSlow})`} opacity={0.78}>
-        <circle cx={0} cy={0} r={148} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.6} strokeDasharray="10 10" />
+        <circle cx={0} cy={0} r={148} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.4} opacity={0.38} />
         {rays.map((r, i) => (
           <line key={i} x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={PALETTE.celestialGold} strokeWidth={r.w} strokeLinecap="round" opacity={r.op} />
         ))}
       </g>
       <g transform={`translate(0, -165) rotate(${rotRev})`} opacity={0.58}>
-        <circle cx={0} cy={0} r={195} fill="none" stroke={PALETTE.celestialGold} strokeWidth={1.4} strokeDasharray="3 12" />
+        <circle cx={0} cy={0} r={195} fill="none" stroke={PALETTE.celestialGold} strokeWidth={1.2} opacity={0.28} />
         <polygon points="0,-168 145,84 -145,84" fill="none" stroke={PALETTE.glowCream} strokeWidth={1.2} opacity={0.35} />
         <polygon points="0,168 145,-84 -145,-84" fill="none" stroke={PALETTE.glowCream} strokeWidth={1.2} opacity={0.35} />
       </g>

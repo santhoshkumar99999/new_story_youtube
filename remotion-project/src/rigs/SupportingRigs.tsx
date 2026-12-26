@@ -17,7 +17,7 @@ export const ParvatiAndGaneshaRig: React.FC<{
   return (
     <g transform={`translate(${x}, ${y}) scale(${scale})`}>
       <ellipse cx={0} cy={-55} rx={205} ry={245} fill="url(#haloGold)" opacity={0.52} />
-      <circle cx={0} cy={-162} r={68} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.4} strokeDasharray="6 9" opacity={0.4} />
+      <circle cx={0} cy={-162} r={68} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.2} opacity={0.26} />
 
       <g transform={`translate(0, ${breath})`}>
         {/* Flowing crimson-gold saree pallu draping behind */}
@@ -40,7 +40,7 @@ export const ParvatiAndGaneshaRig: React.FC<{
         <path d="M -38 -108 L 36 -18" stroke={PALETTE.celestialGold} strokeWidth={5} opacity={0.85} />
         {/* Necklaces */}
         <path d="M -20 -110 Q 0 -86 20 -110" fill="none" stroke={PALETTE.celestialGold} strokeWidth={4} opacity={0.9} />
-        <path d="M -28 -108 Q 0 -64 28 -108" fill="none" stroke={PALETTE.glowCream} strokeWidth={2.5} strokeDasharray="4 4" opacity={0.8} />
+        <path d="M -28 -108 Q 0 -64 28 -108" fill="none" stroke={PALETTE.glowCream} strokeWidth={2.5} opacity={0.75} />
 
         {/* Flowing dark hair behind head & shoulders */}
         <path d="M -36 -160 C -46 -122, -40 -86, -24 -76 L 24 -76 C 40 -86, 46 -122, 36 -160 C 30 -192, -30 -192, -36 -160 Z" fill="#170f14" />
@@ -119,7 +119,7 @@ export const VishnuRig: React.FC<{
   return (
     <g transform={`translate(${x}, ${y + float}) scale(${scale})`}>
       <circle cx={0} cy={-95} r={220} fill="url(#haloVishnu)" opacity={0.88} />
-      <circle cx={0} cy={-95} r={148} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.6} strokeDasharray="8 10" opacity={0.62} />
+      <circle cx={0} cy={-95} r={148} fill="none" stroke={PALETTE.glowCream} strokeWidth={1.4} opacity={0.35} />
       {/* Draped golden shawl & blue shoulders */}
       <path d="M -62 -92 C -60 -112, 60 -112, 62 -92 L 42 4 L -42 4 Z" fill="url(#vishnuSkinGrad)" />
       <path d="M -48 -100 Q 0 -22 48 -100" fill="none" stroke={PALETTE.glowCream} strokeWidth={5} opacity={0.88} />
@@ -139,7 +139,7 @@ export const VishnuRig: React.FC<{
       {/* Spinning Sudarshana Chakra */}
       <g transform={`translate(-108, -148) rotate(${frame * 4})`}>
         <circle cx={0} cy={0} r={28} fill="url(#haloGold)" />
-        <circle cx={0} cy={0} r={18} fill="none" stroke={PALETTE.glowCream} strokeWidth={4} strokeDasharray="6 4" />
+        <circle cx={0} cy={0} r={18} fill="none" stroke={PALETTE.glowCream} strokeWidth={4} opacity={0.85} />
       </g>
       {/* Floating glowing elephant-head aura emblem */}
       <g transform="translate(116, -146)">
@@ -292,7 +292,7 @@ export const RohiniConstellation: React.FC<{
   return (
     <g transform={`translate(${x}, ${y}) scale(${scale})`}>
       <circle cx={0} cy={0} r={112 * pulse} fill="url(#haloYama)" opacity={0.55} />
-      <polyline points="-115,-52 -54,-16 0,0 -46,42 -102,76" fill="none" stroke={PALETTE.glowCream} strokeWidth={2} strokeDasharray="6 8" opacity={0.62} />
+      <polyline points="-115,-52 -54,-16 0,0 -46,42 -102,76" fill="none" stroke={PALETTE.glowCream} strokeWidth={1.8} opacity={0.48} />
       {pts.map((p, i) => (
         <g key={i}>
           <circle cx={p.px} cy={p.py} r={p.r * 2.8} fill={i === 2 ? 'url(#haloSurya)' : 'url(#haloGold)'} opacity={0.75} />
@@ -388,7 +388,7 @@ export const KashyapaRig: React.FC<{
       {/* Muscular torso & draped saffron uttariya shawl */}
       <path d="M -52 -96 C -54 -112, 54 -112, 52 -96 L 40 10 L -40 10 Z" fill="#c98f5c" />
       <path d="M -50 -102 L 42 2 L -16 8 L -52 -80 Z" fill="#cf7626" opacity={0.92} />
-      <path d="M -34 -106 Q 0 -46 34 -106" fill="none" stroke="#613314" strokeWidth={5} strokeDasharray="6 6" opacity={0.85} />
+      <path d="M -34 -106 Q 0 -46 34 -106" fill="none" stroke="#613314" strokeWidth={5} opacity={0.82} />
       {/* Sage arms — right raised in blessing, left holding golden kamandalu */}
       <path d="M -48 -94 L -76 -42 L -60 -2" fill="none" stroke="#c98f5c" strokeWidth={17} strokeLinecap="round" strokeLinejoin="round" />
       <path d="M 48 -94 L 78 -50 L 72 -94" fill="none" stroke="#c98f5c" strokeWidth={17} strokeLinecap="round" strokeLinejoin="round" />

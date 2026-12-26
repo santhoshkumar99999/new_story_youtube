@@ -44,7 +44,7 @@ export const ShaniDevRig: React.FC<{
       {/* Soft deep cobalt-indigo aura */}
       <ellipse cx={0} cy={-65} rx={210} ry={280} fill="url(#haloShani)" opacity={0.86} />
       {/* Subtle geometric shadow mandala ring behind crown */}
-      <circle cx={0} cy={-168} r={86} fill="none" stroke="#6f9bf5" strokeWidth={1.3} strokeDasharray="6 10" opacity={0.32} />
+      <circle cx={0} cy={-168} r={86} fill="none" stroke="#6f9bf5" strokeWidth={1.2} opacity={0.26} />
 
       <g transform={`translate(0, ${breath})`}>
         {/* Flowing dark-indigo royal cape / silk drape behind */}
@@ -94,7 +94,7 @@ export const ShaniDevRig: React.FC<{
         <path d="M -46 -108 L 38 2" stroke="#8db4ff" strokeWidth={2} strokeLinecap="round" opacity={0.55} />
         {/* Ornate golden necklaces */}
         <path d="M -28 -110 Q 0 -76 28 -110" fill="none" stroke={PALETTE.celestialGold} strokeWidth={4.5} opacity={0.86} />
-        <path d="M -38 -108 Q 0 -46 38 -108" fill="none" stroke={PALETTE.celestialGold} strokeWidth={3} strokeDasharray="5 5" opacity={0.75} />
+        <path d="M -38 -108 Q 0 -46 38 -108" fill="none" stroke={PALETTE.celestialGold} strokeWidth={3} opacity={0.75} />
 
         {/* Arms with golden armlets (keyuras) */}
         {meditating ? (

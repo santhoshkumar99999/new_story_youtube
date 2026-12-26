@@ -102,7 +102,7 @@ export const YamarajaRig: React.FC<{
             <g transform="translate(106, -42)">
               <ellipse cx={16} cy={-10} rx={38} ry={46} fill="url(#haloGold)" opacity={0.45} />
               <ellipse cx={16} cy={-10} rx={24} ry={34} fill="none" stroke={PALETTE.glowCream} strokeWidth={5} opacity={0.92} />
-              <ellipse cx={16} cy={-10} rx={28} ry={38} fill="none" stroke={PALETTE.celestialGold} strokeWidth={2} strokeDasharray="6 6" />
+              <ellipse cx={16} cy={-10} rx={28} ry={38} fill="none" stroke={PALETTE.celestialGold} strokeWidth={2} opacity={0.45} />
               <path d="M -20 26 Q -4 14 2 -10" fill="none" stroke={PALETTE.celestialGold} strokeWidth={5} strokeLinecap="round" />
             </g>
           </>
