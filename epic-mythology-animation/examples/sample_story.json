@@ -1,0 +1,205 @@
+{
+  "title": "The Awakening of the Divine Warrior",
+  "language": "en",
+  "format": "landscape",
+  "fps": 24,
+  "codec": "h264",
+  "style": "leather",
+  "shots": [
+    {
+      "scene_id": "S1",
+      "shot_id": "A1",
+      "start": 0,
+      "end": 4,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [],
+      "action": "establish",
+      "expression": "calm",
+      "environment": "temple",
+      "camera": {
+        "angle": "establishing",
+        "movement": "push",
+        "from": [
+          800,
+          439,
+          0.96
+        ],
+        "to": [
+          800,
+          457,
+          1.13
+        ]
+      },
+      "lighting": "sunrise",
+      "palette": "sunrise",
+      "effects": [
+        {
+          "name": "mist",
+          "x": 800,
+          "y": 690,
+          "speed": 30,
+          "size": 121,
+          "spread": 840
+        }
+      ],
+      "sound": "bell",
+      "transition": "cut",
+      "objective": "place the shrine"
+    },
+    {
+      "scene_id": "S2",
+      "shot_id": "A2",
+      "start": 4,
+      "end": 8,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "awaken",
+      "expression": "calm",
+      "environment": "temple",
+      "camera": {
+        "angle": "close",
+        "movement": "push",
+        "from": [
+          783,
+          487,
+          3.45
+        ],
+        "to": [
+          801,
+          453,
+          4.38
+        ],
+        "dof": 4
+      },
+      "lighting": "sunrise",
+      "palette": "sunrise",
+      "effects": [
+        {
+          "name": "gold",
+          "x": 780,
+          "y": 610,
+          "count": 18,
+          "speed": 234,
+          "spread": 300
+        }
+      ],
+      "sound": "wind",
+      "transition": "cut",
+      "objective": "resolve"
+    },
+    {
+      "scene_id": "S3",
+      "shot_id": "A3",
+      "start": 8,
+      "end": 12,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "raise",
+      "expression": "alert",
+      "environment": "temple",
+      "camera": {
+        "angle": "hero",
+        "movement": "crane",
+        "from": [
+          801,
+          479,
+          1.67
+        ],
+        "to": [
+          814,
+          408,
+          1.79
+        ],
+        "dof": 1.5
+      },
+      "lighting": "sunrise",
+      "palette": "sunrise",
+      "effects": [
+        {
+          "name": "gold",
+          "x": 800,
+          "y": 789,
+          "count": 145,
+          "speed": 526,
+          "spread": 335,
+          "start": 0.9,
+          "duration": 3.1
+        },
+        {
+          "name": "dust",
+          "x": 800,
+          "y": 795,
+          "spread": 340,
+          "start": 0.65,
+          "duration": 3.35
+        }
+      ],
+      "sound": "energy",
+      "transition": "cut",
+      "objective": "summon light"
+    },
+    {
+      "scene_id": "S4",
+      "shot_id": "A4",
+      "start": 12,
+      "end": 15,
+      "duration": 3,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "hold",
+      "expression": "alert",
+      "environment": "temple",
+      "camera": {
+        "angle": "reveal",
+        "movement": "pull",
+        "from": [
+          800,
+          457,
+          1.26
+        ],
+        "to": [
+          800,
+          435,
+          0.94
+        ]
+      },
+      "lighting": "sunrise",
+      "palette": "sunrise",
+      "effects": [
+        {
+          "name": "sacred",
+          "x": 775,
+          "y": 375,
+          "size": 490,
+          "opacity": 0.34,
+          "duration": 3
+        },
+        {
+          "name": "gold",
+          "x": 800,
+          "y": 790,
+          "count": 118,
+          "speed": 622,
+          "spread": 530,
+          "duration": 3
+        }
+      ],
+      "sound": "thunder",
+      "transition": "fade",
+      "objective": "release"
+    }
+  ]
+}

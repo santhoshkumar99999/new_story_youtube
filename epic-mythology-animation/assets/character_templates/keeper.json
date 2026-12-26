@@ -1,0 +1,36 @@
+{
+  "id": "keeper",
+  "name": "Arka",
+  "age": 32,
+  "appearance": "athletic adult, curled moustache",
+  "face": "pointed profile, high cheek, straight bridge",
+  "proportions": "six head lengths",
+  "skin": "d48048",
+  "eyes": "long almond, kohl",
+  "hair": "braided high knot",
+  "crown": "sunburst diadem",
+  "costume": "pleated indigo dhoti, vermilion sash",
+  "jewellery": "sun discs, garnet collar, gold anklets",
+  "armour": "enamel shoulder and wrist guards",
+  "weapon": "curved sun blade",
+  "footwear": "bare feet",
+  "symbols": "fictional solar rosette",
+  "palette": {
+    "cloth": "154454",
+    "sash": "c33826",
+    "metal": "f5b947",
+    "hair": "201526"
+  },
+  "personality": "watchful",
+  "expressions": [
+    "calm",
+    "alert",
+    "anger",
+    "grief"
+  ],
+  "walk": "deliberate",
+  "fighting": "rising guard",
+  "movement": "lead with eyes, hold wrist through impact",
+  "seed": 1309,
+  "scale": 1
+}

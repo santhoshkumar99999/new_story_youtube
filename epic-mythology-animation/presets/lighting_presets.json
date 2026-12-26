@@ -1,0 +1,86 @@
+{
+  "divine": {
+    "rays": 0.84,
+    "vignette": 0.58,
+    "sun": "ffe488",
+    "bloom": 0.65
+  },
+  "kingdom": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "f3ce92",
+    "bloom": 0.65
+  },
+  "temple": {
+    "rays": 0.84,
+    "vignette": 0.58,
+    "sun": "ffd875",
+    "bloom": 0.65
+  },
+  "forest": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "dacc83",
+    "bloom": 0.65
+  },
+  "sunrise": {
+    "rays": 0.84,
+    "vignette": 0.58,
+    "sun": "ffea9a",
+    "bloom": 0.65
+  },
+  "sunset": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "ffad4c",
+    "bloom": 0.65
+  },
+  "moonlight": {
+    "rays": 0.28,
+    "vignette": 0.72,
+    "sun": "95cedc",
+    "bloom": 0.65
+  },
+  "dark": {
+    "rays": 0.28,
+    "vignette": 0.72,
+    "sun": "906086",
+    "bloom": 0.65
+  },
+  "battle": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "ed9351",
+    "bloom": 0.65
+  },
+  "emotional": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "ffc494",
+    "bloom": 0.65
+  },
+  "cosmic": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "a15f91",
+    "bloom": 0.65
+  },
+  "heaven": {
+    "rays": 0.84,
+    "vignette": 0.58,
+    "sun": "fff4bc",
+    "bloom": 0.65
+  },
+  "fire": {
+    "rays": 0.28,
+    "vignette": 0.72,
+    "sun": "ffb720",
+    "bloom": 0.65
+  },
+  "palace": {
+    "rays": 0.28,
+    "vignette": 0.58,
+    "sun": "e9a05b",
+    "bloom": 0.65
+  }
+}

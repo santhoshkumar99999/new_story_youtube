@@ -1,0 +1,37 @@
+name: Epic mythology film
+on:
+  push:
+    branches: [studio/awakening]
+    paths: ['epic-mythology-animation/**', '.github/workflows/epic-render.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: epic-mythology-animation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libgl1
+          python -m pip install -r epic-mythology-animation/requirements.txt
+      - run: |
+          python epic-mythology-animation/scripts/create_project.py Awakening
+          python epic-mythology-animation/scripts/render.py Awakening
+          python epic-mythology-animation/scripts/validate_video.py Awakening/final/film.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Awakening
+          path: |
+            Awakening/
+            !Awakening/cache/
+          retention-days: 14
+          if-no-files-found: error
+

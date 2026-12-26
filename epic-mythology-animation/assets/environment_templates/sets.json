@@ -1,0 +1,49 @@
+{
+  "temple": [
+    "tower"
+  ],
+  "palace": [
+    "city"
+  ],
+  "village": [
+    "huts"
+  ],
+  "forest": [
+    "trees"
+  ],
+  "mountains": [
+    "rock"
+  ],
+  "river": [
+    "water",
+    "trees"
+  ],
+  "cave": [
+    "cavern"
+  ],
+  "battlefield": [
+    "flags"
+  ],
+  "city": [
+    "city",
+    "flags"
+  ],
+  "ocean": [
+    "water"
+  ],
+  "celestial": [
+    "stars",
+    "city"
+  ],
+  "cosmic": [
+    "stars"
+  ],
+  "ashram": [
+    "trees",
+    "huts"
+  ],
+  "ritual": [
+    "tower",
+    "fire"
+  ]
+}

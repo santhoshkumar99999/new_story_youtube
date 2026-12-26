@@ -1,0 +1,93 @@
+{
+  "angles": {
+    "extreme-wide": 0.76,
+    "establishing": 1,
+    "wide": 1.15,
+    "full": 1.48,
+    "medium": 2.3,
+    "medium-close": 3.2,
+    "close": 4.1,
+    "extreme": 8,
+    "shoulder": 2.4,
+    "pov": 1.6,
+    "hero": 1.86,
+    "high": 1.65,
+    "bird": 0.8,
+    "dutch": 1.4,
+    "reaction": 3.7,
+    "silhouette": 1.4,
+    "reveal": 1
+  },
+  "moves": {
+    "push": [
+      0,
+      0,
+      1.12
+    ],
+    "pull": [
+      0,
+      0,
+      0.76
+    ],
+    "pan": [
+      130,
+      0,
+      1
+    ],
+    "tilt": [
+      0,
+      -90,
+      1
+    ],
+    "track": [
+      160,
+      0,
+      1
+    ],
+    "dollyIn": [
+      0,
+      0,
+      1.25
+    ],
+    "dollyOut": [
+      0,
+      0,
+      0.8
+    ],
+    "crane": [
+      75,
+      -125,
+      1
+    ],
+    "orbit": [
+      90,
+      0,
+      1
+    ],
+    "focus": [
+      0,
+      0,
+      1
+    ],
+    "impact": [
+      0,
+      0,
+      1
+    ],
+    "zoom": [
+      0,
+      0,
+      1.6
+    ],
+    "unveil": [
+      -150,
+      0,
+      1
+    ],
+    "still": [
+      0,
+      0,
+      1
+    ]
+  }
+}

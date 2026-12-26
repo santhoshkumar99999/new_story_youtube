@@ -1,0 +1,29 @@
+{
+  "shoulder": [
+    21,
+    57
+  ],
+  "upperArm": 72,
+  "forearm": 69,
+  "hip": 164,
+  "ground": 330,
+  "headPivot": [
+    -7,
+    31
+  ],
+  "layers": [
+    "scarf",
+    "hair",
+    "legs",
+    "far arm",
+    "torso",
+    "collar",
+    "head",
+    "crown",
+    "eye",
+    "earring",
+    "near arm",
+    "blade",
+    "grip"
+  ]
+}
