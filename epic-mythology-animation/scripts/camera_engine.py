@@ -47,8 +47,8 @@ def frame(doc,s,t,w,h,cast):
         lx,ly,sz=s['lamp'];base=ly+77*sz
         p.box(lx-33,base,66,805-base,'6f3540',I,3)
         for j in range(-2,3):p.l(lx+12*j,base,lx+12*j,793,G,2)
-        for y,w in [(base,55),(base+8,46),(base+20,40),(781,43),(791,52)]:
-            p.box(lx-w,y,2*w,9,D,I);p.l(lx-w,y,lx+w,y,G,2)
+        for ledge,span in [(base,55),(base+8,46),(base+20,40),(781,43),(791,52)]:
+            p.box(lx-span,ledge,2*span,9,D,I);p.l(lx-span,ledge,lx+span,ledge,G,2)
         p.sun(lx,base+63,20,13);p.jewel(lx,base+63,10)
         lamp(p,*s['lamp'],T)
     ids=s['characters'];style=doc.get('style','leather')
