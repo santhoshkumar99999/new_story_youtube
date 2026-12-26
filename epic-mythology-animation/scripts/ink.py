@@ -7,6 +7,7 @@ def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 def write(path,obj):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf8')
+@lru_cache(12)
 def preset(k):return read(ROOT/'presets'/f'{k}.json')
 def col(c,a=1):return (max(0,min(255,round(255*a)))<<24)|int(c.lstrip('#'),16)
 @lru_cache(4096)
@@ -48,4 +49,5 @@ class Pen:
         for j in range(n):
             self.push(x,y,r/100,j*360/n);self.p('M-9 -72 Q-10 -80 0 -102 Q10 -80 9 -72Z',G,D,1);self.e(0,-84,2,4,Y);self.pop()
         self.e(x,y,r*.74,r*.74,G,D,r*.023);self.e(x,y,r*.67,r*.67,Y,D,r*.014)
+
 

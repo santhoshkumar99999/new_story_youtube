@@ -22,6 +22,7 @@ def camera(s,u,w,h):
         z=min(z, (w/h)*900/(455 if s['action'] in ['raise','hold'] else 320) if s['characters'] else w/h*900/850)
         if not s['characters']:y=455
         elif s['action'] in ['raise','hold']:x=796;y=495
+        elif s['action']=='awaken':x=780;y=485;z=min(3.2,900*w/h/186)
     return x,y,z*h/900,c.get('rotation',-9 if a=='dutch' else 0)+v*c.get('roll',0)
 def frame(doc,s,t,w,h,cast):
     u=t/s['duration'];T=t+s['start'];x,y,z,r=camera(s,u,w,h);cam=(x-800,y-450)
@@ -54,4 +55,5 @@ def frame(doc,s,t,w,h,cast):
     if s.get('fade_in'):fade=max(fade,1-ease(t/s['fade_in']))
     grade(p,w,h,preset('lighting_presets')[s['lighting']]['vignette'],fade)
     return surf.makeImageSnapshot()
+
 
