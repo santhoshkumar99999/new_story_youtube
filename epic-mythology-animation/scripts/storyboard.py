@@ -2,6 +2,7 @@ from camera_engine import *
 from character_manager import load
 from PIL import Image
 def board(project,doc,out):
+    doc['_art']=str(project/'art')
     cast=load(project);w,h=preset('render_presets')[doc['format']];h=round(480*h/w)
     sheet=Image.new('RGB',(960,h*((len(doc['shots'])+1)//2)))
     for i,s in enumerate(doc['shots']):

@@ -1,0 +1,36 @@
+name: Render procedural puppet revision
+on:
+  push:
+    branches: [studio/awakening-v2]
+    paths: ['epic-mythology-animation/**', '.github/workflows/epic-v2.yml', 'transport.py', 'recipient.pem']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: epic-mythology-animation
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Graphics and audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libfontconfig1 libglx0 libx11-6
+          python -m pip install -r epic-mythology-animation/requirements.txt cryptography
+      - name: Render both sequences and inspect frame counts
+        run: python epic-mythology-animation/scripts/rerender.py Build
+      - name: Encrypt the two films for local review
+        run: python transport.py seal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-render
+          path: delivery.bin
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+

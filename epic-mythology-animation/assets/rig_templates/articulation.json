@@ -1,0 +1,95 @@
+{
+  "id": "keeper",
+  "hand": "visible right",
+  "length": 206,
+  "parents": {
+    "pelvis": "planted feet",
+    "torso": "pelvis",
+    "shoulder": "torso",
+    "elbow": "shoulder",
+    "palm": "elbow",
+    "blade": "palm",
+    "head": "torso",
+    "crown": "head",
+    "lid": "head",
+    "pupil": "head",
+    "earring": "head",
+    "scarf": "torso",
+    "hair": "head",
+    "spare": "pelvis"
+  },
+  "pivots": {
+    "head": [
+      -7,
+      31
+    ],
+    "feet": [
+      [
+        -48,
+        330
+      ],
+      [
+        48,
+        330
+      ]
+    ],
+    "spare": [
+      -43,
+      158
+    ],
+    "earring": [
+      -19,
+      13
+    ],
+    "blade": [
+      0,
+      0
+    ]
+  },
+  "limits": {
+    "chin": [
+      -22,
+      30
+    ],
+    "wrist": [
+      -25,
+      58
+    ],
+    "lift": [
+      -0.06,
+      1.04
+    ],
+    "lid": [
+      0,
+      1
+    ],
+    "gaze": [
+      -1,
+      1
+    ],
+    "weight": [
+      -9,
+      9
+    ],
+    "shoulder": [
+      -0.2,
+      1.15
+    ],
+    "breath": [
+      -4,
+      5
+    ]
+  },
+  "drawOrder": [
+    "feet",
+    "hair",
+    "sashes",
+    "costume",
+    "head",
+    "far-arm",
+    "near-arm",
+    "weapon",
+    "grip",
+    "spill"
+  ]
+}

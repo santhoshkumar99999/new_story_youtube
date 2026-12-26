@@ -1,14 +1,1 @@
-{
-  "leather": {
-    "shadow": 0.33
-  },
-  "silhouette": {
-    "shadow": 1
-  },
-  "painted": {
-    "shadow": 0.12
-  },
-  "folk": {
-    "shadow": 0
-  }
-}
+{"leather":{"edge":1,"grain":1},"folk":{"edge":0.4,"grain":0},"painted":{"edge":0.82,"grain":2},"silhouette":{"edge":1.1,"grain":1}}

@@ -5,9 +5,10 @@ for tool in ['ffmpeg','ffprobe']:
 try:
     from storyboard import board,frame,load,read,ROOT,preset,sk
     from audio_manager import mix
+    from character_manager import files
     from validate_video import check,probe
     import numpy as np
-except ModuleNotFoundError as err:sys.exit(str(err)+' — install requirements.txt')
+except ImportError as err:sys.exit(str(err)+' — install requirements.txt')
 def encoder(codec,gpu):
     if gpu:
         for name in ['nvenc','qsv','amf']:
@@ -17,8 +18,11 @@ def encoder(codec,gpu):
 def render(project,preview=False,gpu=False):
     doc=read(project/'story.json');shots=doc['shots'];cast=load(project)
     fps=doc.get('fps',24);codec=doc.get('codec','h264');w,h=preset('render_presets')[doc['format']]
-    if preview:w,h=round(w*180/max(w,h))*4,round(h*180/max(w,h))*4
+    if preview:w,h=(640,360) if w>h else (360,640) if w<h else (540,540)
+    if preview and doc.get('edition')==2:w,h=(384,216) if w>h else (216,384) if w<h else (360,360)
     out=project/('preview' if preview else 'final');out.mkdir(exist_ok=True)
+    (project/'cache').mkdir(exist_ok=True)
+    (project/'audio').mkdir(exist_ok=True)
     pos=0
     for s in shots:
         if abs(s['start']-pos)>.0001 or abs(s['end']-pos-s['duration'])>.0001 or round(s['end']*fps)<=round(pos*fps):raise ValueError(s['shot_id'])
@@ -31,7 +35,10 @@ def render(project,preview=False,gpu=False):
     parts=[]
     for s in shots:
         n=round(s['end']*fps)-round(s['start']*fps)
-        key=base.copy();key.update(str(s).encode());part=project/'cache'/(key.hexdigest()[:22]+'.mp4');parts.append(part)
+        key=base.copy();key.update(str(s).encode())
+        key.update((project/'identity.lock').read_bytes())
+        for asset in files(s.get('underlay',[])+s.get('overlay',[])):key.update((project/'art'/asset).read_bytes())
+        part=project/'cache'/(key.hexdigest()[:22]+'.mp4');parts.append(part)
         if part.exists():
             try:
                 if int(probe(part)[0]['nb_frames'])==n and sp.run(['ffmpeg','-v','error','-xerror','-i',str(part),'-f','null','-']).returncode==0:
@@ -61,4 +68,5 @@ if __name__=='__main__':
     try:render(**vars(args))
     except Exception:
         (args.project/'error.log').write_text(traceback.format_exc(),encoding='utf8');raise
+
 

@@ -8,7 +8,7 @@ def check(path,w,h,fps,count,codec):
     for key,expected in dict(width=w,height=h,nb_frames=str(count),codec_name=codec,color_space='bt709',pix_fmt='yuv420p').items():
         if v[key]!=expected:raise ValueError((key,v[key],expected))
     if Fraction(v['avg_frame_rate'])!=fps or a['codec_name']!='aac' or a['sample_rate']!='48000' or max(abs(float(st['duration'])-count/fps) for st in [a,v])>.045:raise ValueError('Timing/audio mismatch')
-    raw=sp.check_output(['ffmpeg','-v','error','-xerror','-i',str(path),'-vf','scale=96:54,format=gray','-vsync','0','-f','rawvideo','-'])
+    raw=sp.check_output(['ffmpeg','-v','error','-xerror','-i',str(path),'-vf','scale=96:54,format=gray','-fps_mode','passthrough','-f','rawvideo','-'])
     frames=np.frombuffer(raw,dtype='uint8').reshape(-1,54,96)
     if len(frames)!=count:raise ValueError('Decode error')
     change=np.abs(np.diff(frames.astype('int16'),axis=0)).mean((1,2))
@@ -19,4 +19,5 @@ def check(path,w,h,fps,count,codec):
 if __name__=='__main__':
     import sys
     check(Path(sys.argv[1]),1920,1080,24,360,'h264')
+
 

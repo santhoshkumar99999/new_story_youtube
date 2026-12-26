@@ -1,0 +1,101 @@
+{
+  "title": "The lamp keeper",
+  "language": "en",
+  "format": "vertical",
+  "fps": 24,
+  "codec": "h264",
+  "style": "leather",
+  "shots": [
+    {
+      "scene_id": "V",
+      "shot_id": "V1",
+      "start": 0,
+      "end": 3,
+      "duration": 3,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "lower",
+      "expression": "alert",
+      "environment": "temple",
+      "camera": {
+        "angle": "hero",
+        "movement": "tilt",
+        "from": [
+          1041,
+          494,
+          1.35
+        ],
+        "to": [
+          1048,
+          438,
+          1.72
+        ],
+        "dof": 3,
+        "stop": 0.88,
+        "ease": "smooth",
+        "safe": 0.055,
+        "parallax": [
+          0.025,
+          0.23,
+          0.4,
+          0.68,
+          0.84,
+          1,
+          1.48
+        ],
+        "focus": "actor",
+        "portrait": [
+          [
+            1065,
+            443,
+            1.35
+          ],
+          [
+            1066,
+            490,
+            1.39
+          ]
+        ]
+      },
+      "lighting": "sunrise",
+      "palette": "dawn2",
+      "effects": [],
+      "sound": "wind",
+      "transition": "cut",
+      "objective": "The warrior turns his attention to the lamp",
+      "pose": "lower",
+      "focal_point": "lamp",
+      "cues": [
+        [
+          0.43,
+          "silk"
+        ],
+        [
+          2.32,
+          "grip"
+        ]
+      ],
+      "blocking": {
+        "keeper": {
+          "x": 984,
+          "y": 790
+        }
+      },
+      "light": {
+        "sun": "ffdc83",
+        "bloom": 0.42,
+        "rays": 0.48
+      },
+      "fade_frames": 12,
+      "lamp": [
+        1194,
+        561,
+        1.2
+      ]
+    }
+  ],
+  "edition": 2
+}

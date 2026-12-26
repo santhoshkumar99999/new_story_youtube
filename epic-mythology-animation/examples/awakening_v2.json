@@ -1,0 +1,306 @@
+{
+  "title": "The Awakening of the Divine Warrior • II",
+  "language": "en",
+  "format": "landscape",
+  "fps": 24,
+  "codec": "h264",
+  "style": "leather",
+  "shots": [
+    {
+      "scene_id": "S1",
+      "shot_id": "A1",
+      "start": 0,
+      "end": 4,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [],
+      "action": "establish",
+      "expression": "calm",
+      "environment": "temple",
+      "camera": {
+        "angle": "establishing",
+        "movement": "push",
+        "from": [
+          800,
+          440,
+          0.97
+        ],
+        "to": [
+          800,
+          454,
+          1.086
+        ],
+        "stop": 1,
+        "dof": 0,
+        "ease": "smooth",
+        "safe": 0.055,
+        "parallax": [
+          0.025,
+          0.23,
+          0.4,
+          0.68,
+          0.84,
+          1,
+          1.48
+        ],
+        "focus": "actor"
+      },
+      "lighting": "sunrise",
+      "palette": "dawn2",
+      "effects": [
+        {
+          "name": "mist",
+          "x": 800,
+          "y": 697,
+          "spread": 750,
+          "count": 19,
+          "speed": 26,
+          "size": 127,
+          "opacity": 0.075
+        }
+      ],
+      "sound": "bell",
+      "transition": "cut",
+      "objective": "place the shrine",
+      "pose": null,
+      "focal_point": "portal",
+      "cues": [],
+      "blocking": {
+        "keeper": {
+          "x": 984,
+          "y": 790
+        }
+      },
+      "light": {
+        "sun": "ffdc83",
+        "bloom": 0.42,
+        "rays": 0.48
+      },
+      "fade_frames": 12
+    },
+    {
+      "scene_id": "S2",
+      "shot_id": "A2",
+      "start": 4,
+      "end": 8,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "awaken",
+      "expression": "calm",
+      "environment": "temple",
+      "camera": {
+        "angle": "close",
+        "movement": "push",
+        "from": [
+          1027,
+          487,
+          3.42
+        ],
+        "to": [
+          1029,
+          469,
+          3.84
+        ],
+        "dof": 5,
+        "stop": 0.53,
+        "ease": "smooth",
+        "safe": 0.055,
+        "parallax": [
+          0.025,
+          0.23,
+          0.4,
+          0.68,
+          0.84,
+          1,
+          1.48
+        ],
+        "focus": "actor"
+      },
+      "lighting": "sunrise",
+      "palette": "dawn2",
+      "effects": [],
+      "sound": "wind",
+      "transition": "cut",
+      "objective": "resolve",
+      "pose": "decision",
+      "focal_point": "eye",
+      "cues": [
+        [
+          0.52,
+          "silk"
+        ]
+      ],
+      "blocking": {
+        "keeper": {
+          "x": 984,
+          "y": 790
+        }
+      },
+      "light": {
+        "sun": "ffdc83",
+        "bloom": 0.42,
+        "rays": 0.48
+      },
+      "fade_frames": 12
+    },
+    {
+      "scene_id": "S3",
+      "shot_id": "A3",
+      "start": 8,
+      "end": 12,
+      "duration": 4,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "raise",
+      "expression": "alert",
+      "environment": "temple",
+      "camera": {
+        "angle": "hero",
+        "movement": "crane",
+        "from": [
+          1041,
+          494,
+          1.35
+        ],
+        "to": [
+          1048,
+          438,
+          1.72
+        ],
+        "dof": 2,
+        "stop": 0.82,
+        "ease": "smooth",
+        "safe": 0.055,
+        "parallax": [
+          0.025,
+          0.23,
+          0.4,
+          0.68,
+          0.84,
+          1,
+          1.48
+        ],
+        "focus": "actor"
+      },
+      "lighting": "sunrise",
+      "palette": "dawn2",
+      "effects": [
+        {
+          "name": "dust",
+          "x": 983,
+          "y": 804,
+          "start": 1.5,
+          "duration": 2.5,
+          "count": 25,
+          "size": 43,
+          "opacity": 0.054,
+          "spread": 163
+        }
+      ],
+      "sound": "energy",
+      "transition": "cut",
+      "objective": "summon light",
+      "pose": "salute",
+      "focal_point": "blade",
+      "cues": [
+        [
+          0.61,
+          "grip"
+        ],
+        [
+          1.17,
+          "silk"
+        ],
+        [
+          3.16,
+          "ring"
+        ]
+      ],
+      "blocking": {
+        "keeper": {
+          "x": 984,
+          "y": 790
+        }
+      },
+      "light": {
+        "sun": "ffdc83",
+        "bloom": 0.42,
+        "rays": 0.48
+      },
+      "fade_frames": 12
+    },
+    {
+      "scene_id": "S4",
+      "shot_id": "A4",
+      "start": 12,
+      "end": 15,
+      "duration": 3,
+      "narration": "",
+      "dialogue": "",
+      "characters": [
+        "keeper"
+      ],
+      "action": "hold",
+      "expression": "alert",
+      "environment": "temple",
+      "camera": {
+        "angle": "reveal",
+        "movement": "pull",
+        "from": [
+          1000,
+          458,
+          1.36
+        ],
+        "to": [
+          824,
+          439,
+          0.945
+        ],
+        "stop": 0.7,
+        "dof": 0,
+        "ease": "smooth",
+        "safe": 0.055,
+        "parallax": [
+          0.025,
+          0.23,
+          0.4,
+          0.68,
+          0.84,
+          1,
+          1.48
+        ],
+        "focus": "actor"
+      },
+      "lighting": "sunrise",
+      "palette": "dawn2",
+      "effects": [],
+      "sound": "thunder",
+      "transition": "fade",
+      "objective": "release",
+      "pose": "oath",
+      "focal_point": "oath",
+      "cues": [],
+      "blocking": {
+        "keeper": {
+          "x": 984,
+          "y": 790
+        }
+      },
+      "light": {
+        "sun": "ffdc83",
+        "bloom": 0.42,
+        "rays": 0.48
+      },
+      "fade_frames": 12
+    }
+  ],
+  "edition": 2
+}
